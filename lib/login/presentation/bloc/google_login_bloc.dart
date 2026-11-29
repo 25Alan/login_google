@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:test_pc/login/domain/use_cases/login_google_use_case.dart';
@@ -14,12 +13,15 @@ class GoogleLoginBloc extends Bloc<LoginGoogleEvent, GoogleLoginState> {
     on<SignInWithGoogle>(_onGoToLoginGoogle);
   }
 
-  FutureOr<void> _onGoToLoginGoogle(event, emit) async {
+  FutureOr<void> _onGoToLoginGoogle(
+      SignInWithGoogle event, Emitter<GoogleLoginState> emit) async {
     try {
       await _loginGoogleUseCase.signInWithGoogle();
       emit(GoogleLoginSuccess());
-    } on FirebaseAuthException catch (e) {
-      //En este caso no doy uso de la variable de excepción 'e'
+    } catch (_) {
+      // El repositorio envuelve cualquier falla (usuario que cancela, error de
+      // red o de Firebase) en una Exception, así que se atrapa todo para que
+      // la UI siempre reciba el estado de error.
       emit(GoogleLoginFailure(errorMessage: 'No se pudo realizar el ingreso'));
     }
   }
