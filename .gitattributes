@@ -1,0 +1,14 @@
+# Normalizar finales de línea
+* text=auto
+
+# Carpetas de plataforma generadas por Flutter: no cuentan para las
+# estadísticas de lenguaje de GitHub, así el repo se detecta como Dart.
+android/** linguist-vendored
+ios/** linguist-vendored
+linux/** linguist-vendored
+macos/** linguist-vendored
+windows/** linguist-vendored
+web/** linguist-vendored
+
+# Archivos generados
+pubspec.lock linguist-generated
